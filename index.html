@@ -56,7 +56,7 @@ header .dugme{min-height:44px;font-size:19px;padding:4px 18px}
 .oyun>img,.oyun>svg{width:100%;height:clamp(220px,28vw,360px);object-fit:cover;display:block}
 .oyun>div{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
 .oyun p{margin:8px 0 22px}
-.oyun .dugme,.oyun .yakin{margin-top:auto}
+.oyun .dugme,.yok{margin-top:auto}
 .oyun h3{font-size:32px}
 .sorf{background:var(--su)}
 .yakin{display:inline-flex;align-items:center;min-height:54px;font:700 23px "Barlow Condensed","Arial Narrow",sans-serif}
@@ -156,21 +156,8 @@ footer p{margin-top:12px;max-width:90ch}
    <div><h3>Eskişehir 26</h3><p>Araba sür, polisten kaç, alışveriş yap, hikâyeyi oyna. İstersen çok oyunculu sunuculara girip arkadaşlarınla gez.</p><a class="dugme beyaz" data-git="oyun">Hemen oyna</a></div>
   </article>
   <article class="oyun sorf">
-   <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dalganın üstünde sörf yapan biri">
-    <defs><linearGradient id="gk" x2="0" y2="1"><stop stop-color="#7cc6dc"/><stop offset="1" stop-color="#fbe3bd"/></linearGradient><linearGradient id="dl" x1="1" x2="0" y2="1"><stop stop-color="#4fc3cf"/><stop offset=".55" stop-color="#1583a0"/><stop offset="1" stop-color="#0c4f6e"/></linearGradient></defs>
-    <path fill="url(#gk)" d="M0 0h600v420H0z"/><circle cx="118" cy="150" r="46" fill="#fff6df"/>
-    <path fill="#8fb9bd" d="M0 218q70-46 140-22t150-18 170 12 140-16v80H0z"/>
-    <path fill="#2f93ab" d="M0 236q75-14 150 0t150 0 150 0 150 0v184H0z"/>
-    <path fill="url(#dl)" d="M0 372C150 366 236 316 300 226 356 146 440 92 528 104c50 7 82 38 78 74-22-24-58-28-82-8-34 28-26 92 12 128 22 21 44 30 64 34v88H0z"/>
-    <path fill="#0c4f6e" opacity=".55" d="M606 178c-22-24-58-28-82-8-34 28-26 92 12 128-52-14-84-60-76-104 8-42 60-66 104-50 24 8 38 20 42 34z"/>
-    <path fill="#fff" d="M300 226C356 146 440 92 528 104c50 7 82 38 78 74-8-9-18-15-29-18 4 10 2 18-6 22-4-12-12-19-24-21 3 10 0 19-9 23-3-20-17-33-37-37 1 9-3 16-11 18-8-13-22-20-40-20 0 9-5 15-13 16-9-7-22-8-36-3-1 9-6 15-14 17-8-3-18-1-29 6-3 9-9 14-17 14-9 6-20 16-31 28z"/>
-    <path stroke="#bfeaf0" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8" d="M150 360c80-14 142-50 190-104M236 372c62-18 106-50 140-94M40 392c40 0 80-4 112-12"/>
-    <path fill="#fff" d="M150 352c30-2 62-12 92-30-16 26-44 44-78 48-34 5-70 6-104 4 30-4 60-12 90-22z"/>
-    <g transform="translate(272 268) rotate(-30)"><path fill="#fff4dc" d="M-72 8Q0-6 78 0q8 6-4 12Q0 26-66 16q-10-4-6-8z"/><path fill="#c4142a" d="M-68 11Q0 4 80 5q0 4-6 7Q0 22-66 15z"/>
-     <path stroke="#2a2320" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M-30 0l8-30 26-10M30 0l2-28-28-12"/><path stroke="#c4142a" stroke-width="22" stroke-linecap="round" d="M4-44l12-36"/><path stroke="#b9774f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M16-78l30 14 24-10M14-78l-28 6-22-16"/><circle cx="24" cy="-104" r="13" fill="#b9774f"/><path fill="#2a2320" d="M11-104q0-15 14-15 12 0 13 12-10-5-18-1-4 6-3 13-6-3-6-9z"/></g>
-    <path fill="#0c4f6e" d="M0 402q75-16 150-4t150-2 150 4 150-6v26H0z"/>
-   </svg>
-   <div><h3>Sörf oyunu</h3><p>Yeni bir dalga oyunu hazırlıyoruz. Hazır olunca buradan açılacak.</p><span class="yakin">Yakında</span></div>
+   <img src="gorsel/sorf.jpg" alt="Dev dalgan&#305;n t&#252;p&#252;nde s&#246;rf yapan sporcu">
+   <div><h3>S&#246;rf 26</h3><p>Dev deniz dalgalar&#305;nda s&#246;rf yap: t&#252;pten ge&#231;, havada d&#246;n, simit topla.</p><a class="dugme beyaz" href="sorf/index.html">Hemen oyna</a></div>
   </article>
  </div>
 </div></section>
@@ -254,6 +241,7 @@ const ARAC='Kartal 131, Porsuk 1.4, Egea-26, Bozdağ 4x4, Yazılıkaya GT, Ekip 
 const REELS=[[20,'Arabalar yenilendi'],[24,'Tramvaylar 3 günde buna dönüştü'],[27,'Bir mahalle nasıl kurulur?'],[32,'Eskişehirli testi: kaçını bileceksin?']];
 // yenilik eklemek için en üste bir satır yaz
 const YENI=[
+ ['31 Aral&#305;k','S&#246;rf 26','Yeni oyun: dev deniz dalgalar&#305;nda s&#246;rf.'],
  ['30 Aralık','Üç yeni mahalle','Şirintepe, Uluönder ve Fevzi Çakmak: 7.700 bina.'],
  ['29 Aralık','Vadişehir ve Batıkent','İki mahalle sokakları, okulları ve parklarıyla eklendi.'],
  ['29 Aralık','Beş yeni araba','Küçük şehir arabasından V8’e, hepsi trafikte.'],
