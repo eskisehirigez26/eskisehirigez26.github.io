@@ -76,7 +76,7 @@ header .dugme{min-height:48px;font-size:20px;padding:6px 24px}
 .yazilar p{font-size:20px;margin-top:14px;max-width:38ch;text-shadow:0 1px 14px #000}
 .yazilar h1,.yazilar h2{font-size:clamp(50px,7.4vw,112px);text-shadow:0 4px 30px #0008}
 .sure{display:flex;gap:8px;margin-top:24px}
-.sure button{height:34px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;flex:0 0 64px}.sure button:first-child{flex-basis:120px}
+.sure button{height:34px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;flex:0 0 86px}.sure button:first-child{flex-basis:120px}
 .sure span{display:block;width:100%;height:6px;border-radius:3px;background:#ffffff40;overflow:hidden}.sure i{display:block;height:100%;background:#fff;border-radius:3px;transform:scaleX(0);transform-origin:0 0}
 
 .sayilar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:30px;padding:26px 8px;text-align:center;margin-bottom:clamp(56px,7vw,100px)}
@@ -160,6 +160,29 @@ footer p{margin-top:12px;max-width:90ch}
 .sponsor button{position:absolute;z-index:1;top:-14px;right:-10px;width:44px;height:44px;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.sponsor button span{width:30px;height:30px;border-radius:50%;background:#2b2f3a;box-shadow:inset 0 1px 0 #ffffff40;display:grid;place-items:center;font:600 19px/1 Barlow,Arial,sans-serif}
 .sponsor.kucuk{width:68px;padding:6px;border-radius:50%}.sponsor.kucuk>a{display:block}.sponsor.kucuk img{width:56px;height:56px}.sponsor.kucuk :is(a>div,em,button){display:none}
 
+/* soru cevap botu: Shelter logosunun solunda durur */
+.botac{position:fixed;z-index:8;right:calc(var(--yan) + 264px);bottom:28px;height:68px;width:68px;padding:0;border:0;border-radius:34px;color:#fff;cursor:pointer;display:grid;place-items:center;background:linear-gradient(150deg,#128a8ce6,#0a4652e6);transform:translateY(130px);visibility:hidden;transition:transform .7s var(--ak),right .6s var(--ak),visibility .7s}
+.sponsor.kucuk~.botac{right:calc(var(--yan) + 80px)}
+.sponsor.acik~.botac{transform:none;visibility:visible}.sponsor.acik~.botac:hover{transform:scale(1.07)}
+.botac svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.botac .goz{animation:kirp 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes kirp{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.bot{position:fixed;z-index:12;right:var(--yan);bottom:28px;width:380px;height:min(580px,calc(100dvh - 120px));border-radius:30px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#10222af2,#0d1017f5 40%);transform-origin:80% 100%;transition:transform .5s var(--ak),opacity .25s,visibility .5s}
+.bot[data-kapali]{transform:translateY(30px) scale(.9);opacity:0;visibility:hidden}
+.botbas{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 10px 12px 20px;border-bottom:1px solid #ffffff1f}
+.botbas b{display:block;font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.botbas small{font-size:13px;color:var(--soluk)}
+.botbas button{width:44px;height:44px;border:0;background:none;color:#fff;font:400 28px/1 Barlow,Arial,sans-serif;cursor:pointer}
+.akis{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.akis p{max-width:88%;padding:10px 15px;border-radius:20px;font-size:16px;line-height:1.45;align-self:flex-start;background:#ffffff1a;border-bottom-left-radius:6px;overflow-wrap:anywhere;animation:balon .35s var(--ak)}
+.akis .ben{align-self:flex-end;background:#14787c;border-radius:20px 20px 6px 20px}
+@keyframes balon{from{opacity:0;transform:translateY(12px)}}
+.akis a.git{align-self:flex-start;min-height:44px;padding:8px 20px;border-radius:22px;background:#fff;color:#12141a;font:700 19px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none;display:flex;align-items:center}
+.oner{display:flex;flex-wrap:wrap;gap:8px}
+.oner button{min-height:44px;padding:6px 15px;border:0;border-radius:22px;background:#1fb6b82e;box-shadow:inset 0 0 0 1px #1fb6b88c;color:#fff;font:600 15px/1.2 Barlow,Arial,sans-serif;text-align:left;cursor:pointer}.oner button:hover{background:#1fb6b859}
+.yaz{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff1f}
+.yaz input{flex:1;height:48px;padding:0 18px;border:0;border-radius:24px;background:#ffffff1c;color:#fff;font:400 16px Barlow,Arial,sans-serif}.yaz input::placeholder{color:#b3b8c4}
+.yaz button{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--kirmizi);color:#fff;cursor:pointer;display:grid;place-items:center}.yaz svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
 /* görünürken süzülerek gelir */
 .js .gel{opacity:0;transform:translateY(46px) scale(.965)}
 .js .gel.geldi{opacity:1;transform:none;transition:opacity .55s var(--g,0s),transform .9s var(--ak) var(--g,0s)}
@@ -178,6 +201,8 @@ footer p{margin-top:12px;max-width:90ch}
  figure,figure:nth-child(-n+2){grid-column:span 3}
  .yeni li{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:980px){.botac{right:250px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:60px;height:60px}.sponsor.kucuk~.botac{right:90px;bottom:calc(100px + env(safe-area-inset-bottom,0px))}.bot{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100% - 24px));height:min(600px,calc(100dvh - 90px))}}
+@media(max-height:500px){.botac,.sponsor.kucuk~.botac{bottom:14px}.bot{bottom:8px;height:calc(100dvh - 16px)}.botbas{padding-block:4px}.yaz{padding:6px 12px}}
 @media(max-width:560px){
  .marka{font-size:23px;padding:11px 16px}
  .yazilar p{font-size:18px}
@@ -276,6 +301,12 @@ footer p{margin-top:12px;max-width:90ch}
 
 <aside class="sponsor cam" id="sponsor" aria-label="Reklam: Shelter Beverage House"><button type="button" id="spK" aria-label="Reklamı küçült"><span aria-hidden="true">×</span></button><a data-git="shelter" aria-label="Shelter Beverage House Instagram hesabını aç (reklam)"><img src="gorsel/shelter.jpg" alt="" width="72" height="72"><div><small>Reklam</small><b>Shelter Beverage House</b></div><em><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.200 6.800h.01"/></svg>@shelter.0.0</em></a></aside>
 
+<button type="button" class="botac cam" id="botAc" aria-label="Soru sor" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6V3M6.500 6h11A3.500 3.500 0 0 1 21 9.500v5a3.500 3.500 0 0 1-3.500 3.500H12l-4.500 3.500V18h-1A3.500 3.500 0 0 1 3 14.500v-5A3.500 3.500 0 0 1 6.500 6z"/><path class="goz" d="M9 11v2M15 11v2"/></svg></button>
+<div class="bot cam" id="bot" role="dialog" aria-label="Soru cevap botu" data-kapali>
+ <div class="botbas"><div><b>Sor bakalım</b><small>Hazır cevaplarla yanıt veren bot</small></div><button type="button" id="botK" aria-label="Kapat">×</button></div>
+ <div class="akis" id="akis" role="log" aria-live="polite"></div>
+ <form class="yaz" id="botF"><input id="botY" maxlength="160" autocomplete="off" enterkeyhint="send" aria-label="Sorun" placeholder="Sorunu yaz"><button aria-label="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
 <footer><div class="ic">
  <div class="marka">ESKİŞEHİR <b>26</b></div>
  <p>Bu sayfayı Instagram’ın içinden açtıysan ve oyun yüklenmezse sağ üstteki üç noktadan “Tarayıcıda aç”ı seç.</p>
@@ -325,6 +356,26 @@ const YENI=[
 const YER=['Ana menü','Tramvaylar','Otobüs durakları','Stadyum saha kenarı','Espark','MMM Migros','Eskişehir Garı','Odunpazarı','ESOGÜ girişi','Masal Şatosu','Çamlıca','Oyuncunun evi'];
 
 
+// botun bildikleri: düğme yazısı, anahtar kelimeler (Türkçe harfsiz, başı yeter; * olan ağır basar), cevap, [düğme, adres]
+const SORU=[
+ ['Oyunlar ücretsiz mi?','ucret para bedava parali fiyat kac_tl satin','Evet, üç oyun da ücretsiz. İndirme ve üyelik gerekmiyor.',['Oyunlara bak','#oyunlar']],
+ ['Telefonda çalışır mı?','telefon mobil iphone android ios tablet indir apk uygulama play_store app_store yukle kur bilgisayar','Evet. Telefonda da bilgisayarda da tarayıcıdan açılır, indirme gerekmez.',['Oyunu aç','oyun']],
+ ['Oyun açılmıyor','acilmiyor acilmadi yuklenmiyor yuklenmedi calismiyor siyah_ekran beyaz_ekran hata bozuk girmiyor giremiyorum','Instagram’ın içinden açtıysan sağ üstteki üç noktadan “Tarayıcıda aç”ı seç. Yine açılmazsa sayfayı yenile ve interneti kontrol et. Oyundaki hataları menüdeki “Hata bildir”den yazabilirsin.',['Oyunu aç','oyun']],
+ ['Oyun kasıyor','kasiyor kasma takiliyor donuyor yavas fps performans isiniyor grafik goruntu_ayar','Araba oyununda menüden Görüntü bölümüne gir ve kaliteyi düşür. Sörf 26’da Ayarlar’dan grafiği Orta ya da Düşük yap.'],
+ ['Arabayı nasıl sürerim?','kontrol tus nasil_oyna nasil_sur surerim surul klavye binmek binilir inmek kamera korna nitro oynanis','Bilgisayarda WASD sürer, F bindirir ve indirir, Shift nitro, Boşluk el freni, C kamera. Telefonda sol çubuk direksiyon, sarı düğme araca bindirir.',['Oyunu aç','oyun']],
+ ['Arkadaşlarımla oynayabilir miyim?','*arkadas *cok_oyunculu multiplayer online sunucu beraber birlikte sohbet kac_kisi','Evet. Ana menüden “Çok oyunculu”ya gir ve aynı sunucuyu seçin. 10 sunucu var.',['Oyunu aç','oyun']],
+ ['Hangi mahalleler var?','mahalle harita semt ilce bolge sokak nereler',()=>'Haritada seçebildiklerin: '+MAH.map(m=>m[0]).join(', ')+'.',['Haritaya bak','#harita']],
+ ['Mahallem oyunda yok','*mahallem *mahallesi_yok *mahalle_yok eklenecek ekler ekleyin eklensin yok ne_zaman_gel istek oneri onersem','Instagram’da videoların altına mahallenin adını yaz. Sıradaki mahalleleri yorumlara bakarak seçiyoruz.',['Instagram’da yaz','insta']],
+ ['Nasıl reklam veririm?','*reklam *sponsor pano ilan isletme isbirligi is_birligi basvur','Oyunda ana menüden “Reklam ver”e gir ya da Instagram’dan mesaj at. Yerler haftalık ayrılıyor, güncel fiyatlar oyundaki Reklam ver ekranında.',['Instagram’dan yaz','insta']],
+ ['Sörf nasıl oynanır?','*sorf dalga *jet_ski *jetski tahta deniz','Okla ya da WASD ile jet ski sür, E ile tahtaya geç. Dalga gelince kıyıya dön ve ileri bas. Telefonda parmağını kaydırman yeter. 12 görev var.',['Sörfü aç','sorf/index.html']],
+ ['Tramvay oyunu nasıl?','*tramvay vatman durak ray','Tek dokunuşla oynanır: basılı tut hızlan, bırak yavaşla, tam çizgide dur.',['Tramvayı aç','tramvay/index.html']],
+ ['Hangi araçlar var?','arac araba motor otobus taksi dolmus kac_araba hangi_araba',()=>'23 araç var: '+ARAC+'.',['Oyunu aç','oyun']],
+ ['Kaydım silinir mi?','kayit kaydim kaydet silin ilerleme sifirlan kaldigim hesap uyelik','İlerlemen kullandığın tarayıcıda saklanır. Tarayıcı verilerini silersen ya da başka cihaza geçersen baştan başlarsın.'],
+ ['Haritada nasıl ışınlanırım?','isinlan isinla hizli_git gps uzak','Oyunda M’ye bas ya da menüden haritayı aç, gideceğin yere dokun ve Işınlan’ı seç. Oyun parasıyla 50 ₺ tutar. Görevdeyken ya da polis peşindeyken olmaz.',['Oyunu aç','oyun']],
+ ['Son güncellemede ne geldi?','guncelleme yenilik yeni_ne son_ne ne_geldi yilbasi surum',()=>'En son: '+YENI.slice(0,3).map(y=>y[1]+' ('+y[0]+')').join(', ')+'.',['Yeniliklere bak','#yenilikler']],
+ ['Shelter nedir?','*shelter kafe cafe kahve beverage','Shelter Beverage House sitemizin reklam vereni. Oyunun içinde de kafesi var.',['Instagram’ını aç','shelter']],
+ ['Size nasıl ulaşırım?','iletisim ulas instagram mesaj kim_yapti yapan yapimci sahibi takip','Instagram’da @eskisehirigez26 hesabına yazabilirsin.',['Instagram’ı aç','insta']]];
+
 const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)],az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('[data-git]').forEach(a=>{a.href=GIT[a.dataset.git];if(a.dataset.git!=='oyun'){a.target='_blank';a.rel='noopener';}});
 $('resimler').innerHTML=RESIM.map(([d,b,y],i)=>`<figure class="gel" style="--g:${i%3*.1}s"><img src="gorsel/${d}.jpg" alt="Oyundan görüntü: ${b}" loading="lazy"><figcaption class="cam"><b>${b}</b>${y}</figcaption></figure>`).join('');
@@ -334,11 +385,13 @@ $('yeniler').innerHTML=YENI.map(([t,b,y])=>`<li><time>${t}</time><h3>${b}</h3><p
 $('yerler').innerHTML=YER.map(y=>`<li>${y}</li>`).join('')+YER.map(y=>`<li aria-hidden="true">${y}</li>`).join('');
 
 // ── giriş: görüntüler kayarak değişir (saniye)
-const SURE=[5,2],SL=$$('.slayt'),YA=$$('.yazilar>div'),CU=$$('.sure i'),VI=$$('.slayt video'),dik=matchMedia('(orientation:portrait)');
-const kaynak=()=>VI.forEach(v=>{const n='gorsel/'+v.dataset.ad+(dik.matches?'-dik':'-genis');v.poster=n+'.jpg';if(!az)v.src=n+'.mp4';});
+const SURE=[7,5],SL=$$('.slayt'),YA=$$('.yazilar>div'),CU=$$('.sure i'),VI=$$('.slayt video'),dik=matchMedia('(orientation:portrait)');
+// telefonu yormasın: sörf görüntüsü, araba görüntüsü indikten sonra iner
+const yukle=i=>{const v=VI[i];if(!v.hasAttribute('src'))v.src=v.dataset.src;};VI[0].addEventListener('canplaythrough',()=>yukle(1));
+const kaynak=()=>VI.forEach(v=>{const n='gorsel/'+v.dataset.ad+(dik.matches?'-dik':'-genis');v.poster=n+'.jpg';v.dataset.src=n+'.mp4';v.removeAttribute('src');});if(!az)yukle(0);
 let sl=0,zam=0,gorunur=true;
 const oynat=()=>{clearTimeout(zam);CU.forEach((c,i)=>{c.getAnimations().forEach(a=>a.cancel());c.style.transform=i===sl&&az?'scaleX(1)':'';});if(az||!gorunur||document.hidden){VI.forEach(v=>v.pause());return;}
- VI[1-sl].pause();const v=VI[sl];try{v.currentTime=0;}catch{}v.play().catch(()=>{});CU[sl].animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:SURE[sl]*1000,fill:'forwards'});zam=setTimeout(()=>gec(1-sl),SURE[sl]*1000);};
+ VI[1-sl].pause();yukle(sl);const v=VI[sl];try{v.currentTime=0;}catch{}v.play().catch(()=>{});CU[sl].animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:SURE[sl]*1000,fill:'forwards'});zam=setTimeout(()=>gec(1-sl),SURE[sl]*1000);};
 const gec=n=>{if(n===sl)return;const a=SL[sl],b=SL[n];b.classList.add('hazir');b.classList.remove('gitti');b.offsetWidth;b.classList.remove('hazir');a.classList.replace('simdi','gitti');b.classList.add('simdi');YA[sl].classList.remove('simdi');YA[n].classList.add('simdi');sl=n;oynat();};
 $$('.sure button').forEach((b,i)=>b.onclick=()=>gec(i));kaynak();dik.addEventListener('change',()=>{kaynak();oynat();});
 new IntersectionObserver(e=>{gorunur=e[0].isIntersecting;oynat();}).observe(SL[0].parentNode);document.addEventListener('visibilitychange',oynat);
@@ -356,6 +409,27 @@ if(!az)addEventListener('pointermove',e=>{const c=e.target.closest?.('.cam');if(
 {const S=$('sponsor'),dar=matchMedia('(max-width:980px),(max-height:500px)'),kucult=()=>S.classList.add('kucuk');try{if(sessionStorage.getItem('spK'))kucult();}catch{}
  $('spK').onclick=()=>{kucult();S.querySelector('a').focus({preventScroll:true});try{sessionStorage.setItem('spK','1');}catch{}};
  const gor=()=>S.classList.toggle('acik',!dar.matches||scrollY>innerHeight*.7);addEventListener('scroll',gor,{passive:true});dar.addEventListener('change',gor);setTimeout(gor,1200);}
+
+// ── soru cevap botu: cevaplar yukarıdaki SORU listesinden gelir, dışarı hiçbir şey gönderilmez
+{const B=$('bot'),A=$('botAc'),L=$('akis'),Y=$('botY'),H={ı:'i',ş:'s',ğ:'g',ü:'u',ö:'o',ç:'c',â:'a',î:'i',û:'u'};
+ const duz=s=>s.toLocaleLowerCase('tr').replace(/[ışğüöçâîû]/g,c=>H[c]).replace(/[^a-z0-9]+/g,' ').trim();
+ const bal=(s,ben)=>{const p=document.createElement('p');if(ben)p.className='ben';p.textContent=s;L.append(p);return p;};
+ const oner=I=>{L.querySelectorAll('.oner').forEach(e=>e.remove());const o=document.createElement('div');o.className='oner';for(const i of I){const b=document.createElement('button');b.type='button';b.textContent=SORU[i][0];b.onclick=()=>{Y.focus({preventScroll:true});cevap(SORU[i][0],i);};o.append(b);}L.append(o);};
+ const bag=([y,g])=>{const a=document.createElement('a');a.className='git';a.textContent=y;a.href=GIT[g]||g;if(g==='insta'||g==='shelter'){a.target='_blank';a.rel='noopener';}if(g[0]==='#')a.onclick=()=>kapat();L.append(a);};
+ const bul=s=>{const q=' '+duz(s)+' ';let n=-1,en=0;SORU.forEach((r,i)=>{let p=0;for(const k of r[1].split(' ')){const a=k.replace('*','').replace(/_/g,' ');if(q.includes(' '+a))p+=(k[0]==='*'?5:k.includes('_')?3:1)+a.length/20;}if(p>en){en=p;n=i;}});return n;};
+ const mah=s=>{const q=' '+duz(s)+' ';return MAH.find(m=>q.includes(' '+duz(m[0])));};
+ const sonra=i=>{const r=[];for(let k=1;r.length<3&&k<SORU.length;k++)r.push((Math.max(0,i)+k*2)%SORU.length);return[...new Set(r)];};
+ const cevap=(s,i)=>{bal(s,1);const m=i===undefined&&mah(s);if(i===undefined)i=bul(s);const r=SORU[i];
+  if(m){bal(m[0]+' oyunda var. '+m[3]);bag(['Haritaya bak','#harita']);}
+  else if(r){bal(typeof r[2]==='function'?r[2]():r[2]);if(r[3])bag(r[3]);}
+  else if(/^(merhaba|selam|slm|sa|hey|naber|iyi)\b/.test(duz(s)))bal('Selam! Oyunlar, mahalleler ya da reklam hakkında sorabilirsin.');
+  else if(/^(tesekkur|sagol|sag ol|eyvallah|tamam)/.test(duz(s)))bal('Rica ederim, iyi oyunlar!');
+  else{bal('Bunun cevabını bilmiyorum. Instagram’dan yazarsan yardımcı olalım.');bag(['Instagram’dan yaz','insta']);}
+  oner(sonra(i));L.scrollTo({top:L.scrollHeight,behavior:az?'auto':'smooth'});};
+ const kapat=()=>{B.setAttribute('data-kapali','');A.setAttribute('aria-expanded','false');A.focus({preventScroll:true});};
+ A.onclick=()=>{if(!L.children.length){bal('Selam! Ben sitenin botuyum. Aşağıdan seç ya da sorunu yaz.');oner([0,1,2,5,6,8]);}B.removeAttribute('data-kapali');A.setAttribute('aria-expanded','true');(matchMedia('(pointer:coarse)').matches?$('botK'):Y).focus({preventScroll:true});};
+ $('botK').onclick=kapat;B.addEventListener('keydown',e=>{if(e.key==='Escape')kapat();});
+ $('botF').onsubmit=e=>{e.preventDefault();const s=Y.value.trim();if(!s)return;Y.value='';cevap(s);};}
 
 // ── menüde bulunduğun bölüme akan damla
 const NA=$$('nav a'),DA=document.querySelector('.damla'),BO=NA.map(a=>document.querySelector(a.getAttribute('href')));let ak=-1;
