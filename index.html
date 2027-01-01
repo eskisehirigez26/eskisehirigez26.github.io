@@ -149,6 +149,17 @@ footer{padding:44px var(--yan) calc(44px + env(safe-area-inset-bottom,0px));font
 footer .marka{padding:0;font-size:34px;color:#fff}
 footer p{margin-top:12px;max-width:90ch}
 
+/* kenardaki Shelter reklamı: kapatınca küçük logoya döner */
+.sponsor{position:fixed;z-index:8;right:var(--yan);bottom:28px;width:250px;border-radius:28px;padding:16px;background:linear-gradient(150deg,#1c1518e6,#0d1017d9);transform:translateX(calc(100% + var(--yan) + 20px));visibility:hidden;transition:transform .8s var(--ak),visibility .8s}
+.sponsor.acik{transform:none;visibility:visible}
+.sponsor>a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;align-items:center;text-decoration:none}
+.sponsor img{width:72px;height:72px;border-radius:50%;background:#fff;transition:transform .5s var(--yay)}.sponsor a:hover img{transform:scale(1.07) rotate(-4deg)}
+.sponsor small{display:block;font-size:13px;line-height:1.3;color:#d9c3c1}.sponsor b{display:block;font:700 23px/1.02 "Barlow Condensed","Arial Narrow",sans-serif}
+.sponsor em{grid-column:1/-1;margin-top:10px;min-height:44px;border-radius:22px;background:#f0d9d6;color:#4a1524;font:700 19px/1 "Barlow Condensed","Arial Narrow",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.sponsor svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.sponsor button{position:absolute;z-index:1;top:-14px;right:-10px;width:44px;height:44px;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.sponsor button span{width:30px;height:30px;border-radius:50%;background:#2b2f3a;box-shadow:inset 0 1px 0 #ffffff40;display:grid;place-items:center;font:600 19px/1 Barlow,Arial,sans-serif}
+.sponsor.kucuk{width:68px;padding:6px;border-radius:50%}.sponsor.kucuk>a{display:block}.sponsor.kucuk img{width:56px;height:56px}.sponsor.kucuk :is(a>div,em,button){display:none}
+
 /* görünürken süzülerek gelir */
 .js .gel{opacity:0;transform:translateY(46px) scale(.965)}
 .js .gel.geldi{opacity:1;transform:none;transition:opacity .55s var(--g,0s),transform .9s var(--ak) var(--g,0s)}
@@ -157,6 +168,7 @@ footer p{margin-top:12px;max-width:90ch}
 @media(max-width:980px){
  nav.cam{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-content:space-between;border-radius:32px;background:linear-gradient(150deg,#1a1e28c4,#0d1017a6)}
  nav a{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:7px 2px}nav svg{display:block}
+ .sponsor{right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:226px;padding:12px}.sponsor>a{grid-template-columns:54px minmax(0,1fr)}.sponsor img{width:54px;height:54px}.sponsor b{font-size:20px}
  footer{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
  .ust{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
  .insta .ic,.reklam .ic>.cam,.araclar{grid-template-columns:minmax(0,1fr)}
@@ -177,6 +189,7 @@ footer p{margin-top:12px;max-width:90ch}
  .reklam .ic>.cam{border-radius:32px}
 }
 @media(max-height:500px){.giris{min-height:300px}.yazilar h1,.yazilar h2{font-size:44px}.yazilar p{font-size:16px;margin-top:4px}.giris .sira{margin-top:10px}.giris .dugme{min-height:46px}.sure{margin-top:6px}.ust{bottom:14px}}
+@media(max-height:500px){.sponsor{bottom:14px}}
 @media(max-height:500px) and (max-width:980px){nav.cam{left:auto;right:calc(var(--yan) + 110px);top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;width:auto;border-radius:28px}nav a{padding:5px 12px;font-size:11px}nav svg{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .gel{opacity:1;transform:none;filter:none}}
 </style>
@@ -261,17 +274,19 @@ footer p{margin-top:12px;max-width:90ch}
 </div></section>
 </main>
 
+<aside class="sponsor cam" id="sponsor" aria-label="Reklam: Shelter Beverage House"><button type="button" id="spK" aria-label="Reklamı küçült"><span aria-hidden="true">×</span></button><a data-git="shelter" aria-label="Shelter Beverage House Instagram hesabını aç (reklam)"><img src="gorsel/shelter.jpg" alt="" width="72" height="72"><div><small>Reklam</small><b>Shelter Beverage House</b></div><em><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.200 6.800h.01"/></svg>@shelter.0.0</em></a></aside>
+
 <footer><div class="ic">
  <div class="marka">ESKİŞEHİR <b>26</b></div>
  <p>Bu sayfayı Instagram’ın içinden açtıysan ve oyun yüklenmezse sağ üstteki üç noktadan “Tarayıcıda aç”ı seç.</p>
- <p>Hayran yapımı bir kurgudur; kişi, kurum ve markalarla ilgisi yoktur. Binaların görünüşü birebir değildir.</p>
+ <p>Hayran yapımı bir kurgudur; reklam verenler dışında kişi, kurum ve markalarla ilgisi yoktur. Binaların görünüşü birebir değildir.</p>
  <p>Harita © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL). Bina yerleri: Microsoft Building Footprints (ODbL). Yükseklik: EU-DEM (Copernicus), WSF3D © DLR (CC BY 4.0).</p>
 </div></footer>
 
 <script>
 {
 // ── Değiştirmek istersen burası yeter ──
-const GIT={oyun:'https://eskisehirigez26.github.io/eskisehir26/',insta:'https://www.instagram.com/eskisehirigez26/'};
+const GIT={oyun:'https://eskisehirigez26.github.io/eskisehir26/',insta:'https://www.instagram.com/eskisehirigez26/',shelter:'https://www.instagram.com/shelter.0.0/'};
 // mahalle: ad, oyundaki x, z, yazı
 const MAH=[
  ['Odunpazarı',2998,-960,'Cumbalı tarihi evler, Kurşunlu Külliyesi ve Modern Sanat Müzesi.'],
@@ -311,7 +326,7 @@ const YER=['Ana menü','Tramvaylar','Otobüs durakları','Stadyum saha kenarı',
 
 
 const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)],az=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$$('[data-git]').forEach(a=>{a.href=GIT[a.dataset.git];if(a.dataset.git==='insta'){a.target='_blank';a.rel='noopener';}});
+$$('[data-git]').forEach(a=>{a.href=GIT[a.dataset.git];if(a.dataset.git!=='oyun'){a.target='_blank';a.rel='noopener';}});
 $('resimler').innerHTML=RESIM.map(([d,b,y],i)=>`<figure class="gel" style="--g:${i%3*.1}s"><img src="gorsel/${d}.jpg" alt="Oyundan görüntü: ${b}" loading="lazy"><figcaption class="cam"><b>${b}</b>${y}</figcaption></figure>`).join('');
 $('araclar').textContent=ARAC+'.';
 $('reels').innerHTML=REELS.map(([n,b])=>`<a href="${GIT.insta}" target="_blank" rel="noopener"><img src="gorsel/reels-${n}.jpg" alt="${b} (Instagram’da aç)" loading="lazy"></a>`).join('');
@@ -336,6 +351,11 @@ const io=new IntersectionObserver(L=>{for(const{isIntersecting:g,target:e}of L)i
 if(navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium')&&!matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('kir');
 if(!az)addEventListener('pointermove',e=>{const c=e.target.closest?.('.cam');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--fx',e.clientX-r.left+'px');c.style.setProperty('--fy',e.clientY-r.top+'px');}
  if(e.pointerType!=='mouse')return;const o=e.target.closest?.('.oyun');for(const k of $$('.oyun'))if(k!==o)k.style.removeProperty('--rx'),k.style.removeProperty('--ry');if(o){const r=o.getBoundingClientRect(),g=o.matches(':first-child')?3:6;o.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*g+'deg');o.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*g+'deg');}},{passive:true});
+
+// ── kenardaki reklam: geniş ekranda hemen, telefonda giriş geçilince gelir
+{const S=$('sponsor'),dar=matchMedia('(max-width:980px),(max-height:500px)'),kucult=()=>S.classList.add('kucuk');try{if(sessionStorage.getItem('spK'))kucult();}catch{}
+ $('spK').onclick=()=>{kucult();S.querySelector('a').focus({preventScroll:true});try{sessionStorage.setItem('spK','1');}catch{}};
+ const gor=()=>S.classList.toggle('acik',!dar.matches||scrollY>innerHeight*.7);addEventListener('scroll',gor,{passive:true});dar.addEventListener('change',gor);setTimeout(gor,1200);}
 
 // ── menüde bulunduğun bölüme akan damla
 const NA=$$('nav a'),DA=document.querySelector('.damla'),BO=NA.map(a=>document.querySelector(a.getAttribute('href')));let ak=-1;
